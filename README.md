@@ -1,8 +1,8 @@
 # generic-jupyter-env-seaborn
 
 ```sh
-poetry install
-poetry run python -m ipykernel install --user --name generic-jupyter-env-seaborn
+uv sync
+uv run python -m ipykernel install --user --name generic-jupyter-env-seaborn
 ```
 
 - May have to run this in emacs to have the kernel update

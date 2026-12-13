@@ -1,21 +1,33 @@
-[tool.poetry]
+[project]
 name = "generic-jupyter-env-seaborn"
 version = "0.1.0"
 description = ""
-authors = ["Shariff Faleel <shariff.mfa@outlook.com>"]
-license = "MIT"
+authors = [{ name = "Shariff Faleel", email = "shariff.mfa@outlook.com" }]
+requires-python = ">=3.11,<3.15"
 readme = "README.md"
-packages = [{include = "generic_jupyter_env_seaborn"}]
+license = "MIT"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "seaborn>=0.13.0",
+    "pandas>=2.1.1",
+    "ipykernel>=6.25.2",
+    "tqdm>=4.66.1",
+    "dill>=0.3.7",
+]
 
-[tool.poetry.dependencies]
-python = ">=3.11,<3.13"
-seaborn = "^0.13.0"
-pandas = "^2.1.1"
-ipykernel = "^6.25.2"
-tqdm = "^4.66.1"
-dill = "^0.3.7"
+[tool.uv]
 
+[tool.uv.build-backend]
+module-name = ["generic_jupyter_env_seaborn"]
+module-root = ""
+namespace = true
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
